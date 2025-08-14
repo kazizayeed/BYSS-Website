@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="BYSS Youth Education Organization — celebrating Bengali culture and empowering students through education." />
+  <title>BYSS • Bengali Youth Student Society</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="assets/byss-logo.png" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="BYSS home">
+        <img src="assets/byss-logo.png" alt="BYSS lotus and tiger logo" class="brand-logo" />
+        <span class="brand-text">BYSS</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <ul id="primary-navigation" class="nav-list">
+          <li><a href="#mission">Mission</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+          <li><a href="#get-involved">Get Involved</a></li>
+          <li><a href="#contact" class="btn btn-primary">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="home" class="section hero">
+      <div class="container grid-2">
+        <div class="hero-text">
+          <h1 class="display">Bengali Youth Student Society</h1>
+          <p class="lead">
+            Empowering students through education, community, and culture.
+            Join us in celebrating Bangla language, arts, and heritage while building leadership for tomorrow.
+          </p>
+          <div class="actions">
+            <a href="#get-involved" class="btn btn-primary">Join the Community</a>
+            <a href="#programs" class="btn btn-outline">Explore Programs</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="logo-card">
+            <img src="assets/byss-logo.png" alt="BYSS logo" />
+          </div>
+        </div>
+      </div>
+      <div class="hero-wave" aria-hidden="true"></div>
+    </section>
+
+    <!-- Mission (centered) -->
+    <section id="mission" class="section tint">
+      <div class="container">
+        <h2 class="section-title">Our Mission</h2>
+        <p class="section-intro">
+          BYSS (Bengali Youth Student Society) is a student-run non-profit dedicated to
+          education and cultural exchange. We host workshops, language sessions, mentorship
+          programs, and events that uplift Bengali culture and support youth leadership.
+        </p>
+        <div class="cards mission-cards">
+          <article class="card">
+            <h3>Education First</h3>
+            <p>Hands-on workshops and tutoring that make learning approachable, fun, and practical.</p>
+          </article>
+          <article class="card">
+            <h3>Culture & Community</h3>
+            <p>Celebrate Bangla through music, literature, film, and festivals. Everyone is welcome.</p>
+          </article>
+          <article class="card">
+            <h3>Leadership & Service</h3>
+            <p>Volunteer opportunities and mentorship to grow skills and give back.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs -->
+    <section id="programs" class="section tint">
+      <div class="container">
+        <h2 class="section-title">Programs</h2>
+        <div class="programs grid-3">
+          <div class="program">
+            <div class="program-badge">History</div>
+            <h3>21st Of Febuary</h3>
+            <p>Every year we hold a workshop on this day to commemorate this special occasion.</p>
+          </div>
+          <div class="program">
+            <div class="program-badge">Workshops</div>
+            <h3>BYSS Workshop Series</h3>
+            <p>Interactive sessions on tech, arts, and college prep — led by mentors and peers.</p>
+          </div>
+          <div class="program">
+            <div class="program-badge">Mentorship</div>
+            <h3>Peer Mentoring</h3>
+            <p>One-on-one and group mentorship pairing high-schoolers with college volunteers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events -->
+    <section id="events" class="section tint">
+      <div class="container">
+        <h2 class="section-title">Upcoming Events</h2>
+        <ul class="timeline" id="eventsList">
+          <div class="program">
+            <div class="program-badge">Language</div>
+            <h3>The History of Bangladesh & Contemporary Role Models ( Workshop #2 )</h3>
+            <p>Weekly beginner and intermediate classes focusing on conversation and literacy.</p>
+          </div>
+          <!-- populated by JS -->
+        </ul>
+      </div>
+    </section>
+
+     <!-- Quiz -->
+    <section id="quiz" class="section tint">
+      <div class="container">
+        <h2 class="section-title">BYSS Quiz</h2>
+        <p class="section-intro">
+            Try this quiz to see how much you really know about bengali culture!!
+          </p>
+
+        <div class="quiz-card card" id="quizApp" aria-live="polite">
+          <!-- Progress -->
+          <div class="quiz-header">
+            <span class="quiz-progress-text" id="quizProgress">Question 1 of 5</span>
+            <div class="quiz-bar"><span id="quizBarFill" style="width:0%"></span></div>
+          </div>
+
+          <!-- Question -->
+          <h3 class="quiz-question" id="quizQuestion">Loading…</h3>
+
+          <!-- Options -->
+          <div class="quiz-options" id="quizOptions" role="group" aria-label="Quiz options"></div>
+
+          <!-- Actions -->
+          <div class="quiz-actions">
+            <button class="btn btn-outline" id="quizPrev" type="button" disabled>Previous</button>
+            <button class="btn btn-primary" id="quizNext" type="button" disabled>Next</button>
+          </div>
+
+          <!-- Results -->
+          <div class="quiz-result" id="quizResult" hidden>
+            <p class="quiz-score" id="quizScore"></p>
+            <button class="btn btn-primary" id="quizRestart" type="button">Retake Quiz</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <!-- Connect (Get Involved + Contact side by side) -->
+    <section id="connect" class="section tint">
+      <div class="container grid-2">
+        <!-- left column -->
+        <div id="get-involved">
+          <h2 class="section-title">Get Involved</h2>
+          <p class="section-intro">
+            Whether you’re a student, parent, or community partner, there’s a place for you at BYSS.
+          </p>
+          <ul class="checks">
+            <li>Volunteer as a mentor or tutor</li>
+            <li>Host a workshop or cultural performance</li>
+            <li>Sponsor programs and events</li>
+          </ul>
+        </div>
+
+        <!-- right column -->
+        <div id="contact">
+          <h2 class="section-title">Contact</h2>
+          <p>Questions or ideas? Reach out — we’d love to hear from you.</p>
+          <ul class="contact-list">
+            <li><strong>Email:</strong> kazi.zayeed@gmail.com</li>
+            <li><strong>Instagram:</strong> @to_byss</li>
+            <li><strong>Location:</strong> Virtual & local chapters</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> BYSS • Bengali Youth Student Society</p>
+      <a href="#home" class="back-to-top" aria-label="Back to top">↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
